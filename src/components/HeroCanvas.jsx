@@ -1,20 +1,51 @@
 import { useEffect, useRef, useState } from 'react'
 import './HeroCanvas.css'
 
-const imageSources = [
-  'https://www.figma.com/api/mcp/asset/35f20dc0-7e6c-4212-b28e-772269fb7d64',
-  'https://www.figma.com/api/mcp/asset/003140f3-5de5-44b3-ae7f-fec3582c3b90',
-  'https://www.figma.com/api/mcp/asset/4a055efd-f82a-4ccb-902d-70566a4edcb4',
-  'https://www.figma.com/api/mcp/asset/044ff3f9-857e-4daa-aa0f-22ba5d25ddc9',
-  'https://www.figma.com/api/mcp/asset/1f62601f-27ab-4403-9b88-da214437982e',
-  'https://www.figma.com/api/mcp/asset/28c65396-f9bf-4c33-a7a0-7c11b8900c18',
-  'https://www.figma.com/api/mcp/asset/c53ced1d-a65b-450f-82a0-b3f29de1d328',
-  'https://www.figma.com/api/mcp/asset/83c4f0ff-8969-4fd6-b556-65fc89f3ac63',
-  'https://www.figma.com/api/mcp/asset/d8e4fd62-3234-4067-98d1-0610986afb8e',
-  'https://www.figma.com/api/mcp/asset/cfcce60c-c3fd-474f-8b6d-dc6e49607aae',
-]
+// Images
+import laptop from '../assets/laptop.png'
+import blueflower from '../assets/blueflower.png'
+import greenflower from '../assets/greenflower.png'
+import redflower from '../assets/redflower.png'
+import book from '../assets/book.png'
+import boookdrawing from '../assets/boookdrawing.png'
+import camera from '../assets/camera.png'
+import cat from '../assets/cat.png'
+import plant from '../assets/plant.png'
+import love from '../assets/love.png'
+import movie from '../assets/movie.png'
+import turntable from '../assets/turntable.png'
+import hero from '../assets/hero.png'
+import baby from '../assets/baby.png'
 
-const decorativeChars = ['가', '나', '다', 'ꦲ', 'ꦤ', 'ꦕ', 'ꦏ', 'ꦫ', 'A', 'B', 'C']
+// Characters — Korean
+import ga from '../assets/가.png'
+import na from '../assets/나.png'
+import da from '../assets/다.png'
+
+// Characters — Javanese
+import ha from '../assets/ha.png'
+import ka from '../assets/ka.png'
+import naJav from '../assets/na.png'
+import ra from '../assets/ra.png'
+import ca from '../assets/ca.png'
+
+// Characters — Latin
+import charA from '../assets/A.png'
+import charB from '../assets/B.png'
+import charC from '../assets/C.png'
+
+const imageSources = [
+  // Gambar
+  laptop, blueflower, greenflower, redflower,
+  book, boookdrawing, camera, cat,
+  plant, love, movie, turntable, hero,
+  // Karakter Korea
+  ga, na, da,
+  // Karakter Jawa
+  ha, ka, naJav, ra, ca,
+  // Karakter Latin
+  charA, charB, charC,
+]
 
 const randomBetween = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min
 
@@ -32,20 +63,10 @@ export default function HeroCanvas() {
       src,
       x: 0,
       y: 0,
-      width: randomBetween(100, 220),
+      width: randomBetween(80, 180),
       rotation: randomBetween(-15, 15),
       zIndex: index + 1,
-    })),
-  )
-
-  const [decorative, setDecorative] = useState(() =>
-    decorativeChars.map((char, index) => ({
-      id: `decor-char-${index}`,
-      char,
-      top: randomBetween(4, 86),
-      left: randomBetween(4, 86),
-      fontSize: randomBetween(48, 64),
-    })),
+    }))
   )
 
   const [draggingId, setDraggingId] = useState(null)
@@ -55,7 +76,6 @@ export default function HeroCanvas() {
       const container = containerRef.current
       const canvas = canvasRef.current
       if (!container || !canvas) return
-
       const rect = container.getBoundingClientRect()
       const dpr = window.devicePixelRatio || 1
       canvas.width = rect.width * dpr
@@ -76,11 +96,11 @@ export default function HeroCanvas() {
       if (!container) return
       const rect = container.getBoundingClientRect()
       setItems((prev) =>
-        prev.map((item) => {
-          const x = randomBetween(40, Math.max(40, Math.floor(rect.width - item.width - 40)))
-          const y = randomBetween(40, Math.max(40, Math.floor(rect.height - item.width - 40)))
-          return { ...item, x, y }
-        }),
+        prev.map((item) => ({
+          ...item,
+          x: randomBetween(40, Math.max(40, Math.floor(rect.width - item.width - 40))),
+          y: randomBetween(40, Math.max(40, Math.floor(rect.height - item.width - 40))),
+        }))
       )
     }
 
@@ -98,14 +118,8 @@ export default function HeroCanvas() {
         const deltaY = event.clientY - pointerY
         setItems((prev) =>
           prev.map((item) =>
-            item.id === itemId
-              ? {
-                  ...item,
-                  x: originX + deltaX,
-                  y: originY + deltaY,
-                }
-              : item,
-          ),
+            item.id === itemId ? { ...item, x: originX + deltaX, y: originY + deltaY } : item
+          )
         )
         return
       }
@@ -119,7 +133,6 @@ export default function HeroCanvas() {
         const y = event.clientY - rect.top
         const ctx = canvas.getContext('2d')
         if (!ctx) return
-
         ctx.beginPath()
         ctx.moveTo(drawStateRef.current.lastX, drawStateRef.current.lastY)
         ctx.lineTo(x, y)
@@ -131,22 +144,19 @@ export default function HeroCanvas() {
 
     const handlePointerUp = () => {
       if (dragStateRef.current.dragging) {
+        const itemId = dragStateRef.current.itemId
         dragStateRef.current.dragging = false
         setDraggingId(null)
         setItems((prev) =>
           prev.map((item) => {
-            if (item.id !== dragStateRef.current.itemId) return item
+            if (item.id !== itemId) return item
             const container = containerRef.current
             if (!container) return item
             const rect = container.getBoundingClientRect()
-            const minX = 60
-            const minY = 60
-            const maxX = rect.width - item.width - 60
-            const maxY = rect.height - item.width - 60
-            const clampedX = Math.min(Math.max(item.x, minX), Math.max(minX, maxX))
-            const clampedY = Math.min(Math.max(item.y, minY), Math.max(minY, maxY))
+            const clampedX = Math.min(Math.max(item.x, 60), Math.max(60, rect.width - item.width - 60))
+            const clampedY = Math.min(Math.max(item.y, 60), Math.max(60, rect.height - item.width - 60))
             return { ...item, x: clampedX, y: clampedY }
-          }),
+          })
         )
       }
 
@@ -156,14 +166,10 @@ export default function HeroCanvas() {
         if (canvas) {
           canvas.style.transition = 'opacity 0.8s ease'
           canvas.style.opacity = '0'
-          if (fadeTimerRef.current) {
-            window.clearTimeout(fadeTimerRef.current)
-          }
-          fadeTimerRef.current = window.setTimeout(() => {
+          if (fadeTimerRef.current) clearTimeout(fadeTimerRef.current)
+          fadeTimerRef.current = setTimeout(() => {
             const ctx = canvas.getContext('2d')
-            if (ctx) {
-              ctx.clearRect(0, 0, canvas.width, canvas.height)
-            }
+            if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height)
             canvas.style.transition = 'none'
             canvas.style.opacity = '1'
             fadeTimerRef.current = null
@@ -177,9 +183,7 @@ export default function HeroCanvas() {
     return () => {
       window.removeEventListener('mousemove', handlePointerMove)
       window.removeEventListener('mouseup', handlePointerUp)
-      if (fadeTimerRef.current) {
-        window.clearTimeout(fadeTimerRef.current)
-      }
+      if (fadeTimerRef.current) clearTimeout(fadeTimerRef.current)
     }
   }, [])
 
@@ -187,9 +191,6 @@ export default function HeroCanvas() {
     event.stopPropagation()
     const item = items.find((entry) => entry.id === itemId)
     if (!item) return
-
-    const container = containerRef.current
-    if (!container) return
     dragStateRef.current = {
       dragging: true,
       itemId,
@@ -201,62 +202,47 @@ export default function HeroCanvas() {
     highestZRef.current += 1
     setItems((prev) =>
       prev.map((entry) =>
-        entry.id === itemId ? { ...entry, zIndex: highestZRef.current } : entry,
-      ),
+        entry.id === itemId ? { ...entry, zIndex: highestZRef.current } : entry
+      )
     )
     setDraggingId(itemId)
   }
 
   const handleCanvasMouseDown = (event) => {
-    const targetItem = event.target.closest('.hero-item')
-    if (targetItem) return
-
+    if (event.target.closest('.hero-item')) return
     const container = containerRef.current
     const canvas = canvasRef.current
     if (!container || !canvas) return
-
     const rect = container.getBoundingClientRect()
     const x = event.clientX - rect.left
     const y = event.clientY - rect.top
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-
     if (fadeTimerRef.current) {
-      window.clearTimeout(fadeTimerRef.current)
+      clearTimeout(fadeTimerRef.current)
       fadeTimerRef.current = null
       canvas.style.transition = 'none'
       canvas.style.opacity = '1'
       ctx.clearRect(0, 0, canvas.width, canvas.height)
     }
-
     drawStateRef.current = { drawing: true, lastX: x, lastY: y }
-    canvas.style.opacity = '1'
   }
 
   return (
     <div className="hero-canvas-wrapper">
-      <div
-        className="hero-canvas"
-        ref={containerRef}
-        onMouseDown={handleCanvasMouseDown}
-      >
+      <div className="hero-canvas" ref={containerRef} onMouseDown={handleCanvasMouseDown}>
         <canvas ref={canvasRef} className="hero-draw-canvas" />
 
-        {decorative.map((item) => (
-          <span
-            key={item.id}
-            className="decorative-char"
-            style={{ top: `${item.top}%`, left: `${item.left}%`, fontSize: `${item.fontSize}px` }}
-          >
-            {item.char}
-          </span>
-        ))}
+        {/* Baby — fixed center, tidak bisa di-drag */}
+        <div className="baby-center">
+          <img src={baby} alt="baby" draggable="false" />
+        </div>
 
+        {/* Semua item draggable */}
         {items.map((item) => (
           <div
             key={item.id}
             className={`hero-item ${draggingId === item.id ? 'dragging' : ''}`}
-            data-draggable="true"
             onMouseDown={(event) => handleItemMouseDown(event, item.id)}
             style={{
               width: `${item.width}px`,

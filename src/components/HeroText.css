@@ -105,3 +105,18 @@
     max-width: 100%;
   }
 }
+
+.baby-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%), rotate(-6.85deg);
+  width: 155px;
+  z-index: 150;
+  pointer-events: none;
+}
+
+.baby-center img {
+  width: 100%;
+  display: block;
+}
