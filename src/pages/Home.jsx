@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import HeroCanvas from '../components/HeroCanvas'
+import HeroText from '../components/HeroText'
 import './Home.css'
 
 export default function Home() {
@@ -7,19 +9,12 @@ export default function Home() {
 
   return (
     <div className="home">
-      <section className="hero">
-        <div className="hero-grid">
-          <div className="grid-area grid-1"></div>
-          <div className="grid-area grid-2"></div>
-          <div className="hero-content">
-            <h1>Hi, I'm a Developer</h1>
-            <p>Building interactive web experiences with React</p>
-          </div>
-          <div className="grid-area grid-3"></div>
-          <div className="grid-area grid-4"></div>
-        </div>
-      </section>
 
+      {/* HERO BARU dari Figma */}
+      <HeroCanvas />
+      <HeroText />
+
+      {/* PROJECTS — tidak diubah */}
       <section className="projects">
         <div className="projects-header">
           <h2>Featured Projects</h2>
@@ -61,6 +56,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+
     </div>
   )
 }
