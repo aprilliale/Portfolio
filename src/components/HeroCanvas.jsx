@@ -14,7 +14,6 @@ import plant from '../assets/plant.png'
 import love from '../assets/love.png'
 import movie from '../assets/movie.png'
 import turntable from '../assets/turntable.png'
-import hero from '../assets/hero.png'
 import baby from '../assets/baby.png'
 
 // Characters — Korean
@@ -35,16 +34,33 @@ import charB from '../assets/B.png'
 import charC from '../assets/C.png'
 
 const imageSources = [
-  // Gambar
-  laptop, blueflower, greenflower, redflower,
-  book, boookdrawing, camera, cat,
-  plant, love, movie, turntable, hero,
+  // Gambar besar
+  { src: laptop, width: 160 },
+  { src: blueflower, width: 90 },
+  { src: greenflower, width: 90 },
+  { src: redflower, width: 80 },
+  { src: book, width: 110 },
+  { src: boookdrawing, width: 150 },
+  { src: camera, width: 150 },
+  { src: cat, width: 200 },
+  { src: plant, width: 130 },
+  { src: love, width: 120 },
+  { src: movie, width: 150 },
+  { src: turntable, width: 200 },
   // Karakter Korea
-  ga, na, da,
+  { src: ga, width: 40 },
+  { src: na, width: 40 },
+  { src: da, width: 40 },
   // Karakter Jawa
-  ha, ka, naJav, ra, ca,
+  { src: ha, width: 40 },
+  { src: ka, width: 40 },
+  { src: naJav, width: 40 },
+  { src: ra, width: 40 },
+  { src: ca, width: 40 },
   // Karakter Latin
-  charA, charB, charC,
+  { src: charA, width: 30 },
+  { src: charB, width: 30 },
+  { src: charC, width: 30 },
 ]
 
 const randomBetween = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min
@@ -58,12 +74,12 @@ export default function HeroCanvas() {
   const highestZRef = useRef(imageSources.length)
 
   const [items, setItems] = useState(() =>
-    imageSources.map((src, index) => ({
+    imageSources.map((item, index) => ({
       id: `hero-item-${index}`,
-      src,
+      src: item.src,
       x: 0,
       y: 0,
-      width: randomBetween(80, 180),
+      width: item.width,
       rotation: randomBetween(-15, 15),
       zIndex: index + 1,
     }))
@@ -95,12 +111,46 @@ export default function HeroCanvas() {
       const container = containerRef.current
       if (!container) return
       const rect = container.getBoundingClientRect()
+      const w = rect.width
+      const h = rect.height
+
+      const positions = [
+        { src: laptop,       x: 0.04, y: 0.15, r: -2  },
+        { src: na,           x: 0.22, y: 0.08, r: 0   },
+        { src: ha,           x: 0.44, y: 0.08, r: 0   },
+        { src: ra,           x: 0.73, y: 0.08, r: 0   },
+        { src: boookdrawing, x: 0.57, y: 0.12, r: 3   },
+        { src: turntable,    x: 0.84, y: 0.10, r: -2  },
+        { src: movie,        x: 0.29, y: 0.20, r: -5  },
+        { src: charA,        x: 0.23, y: 0.47, r: 0   },
+        { src: ga,           x: 0.06, y: 0.53, r: 0   },
+        { src: greenflower,  x: 0.15, y: 0.50, r: 8   },
+        { src: redflower,    x: 0.37, y: 0.50, r: 5   },
+        { src: charB,        x: 0.62, y: 0.47, r: 0   },
+        { src: plant,        x: 0.73, y: 0.30, r: -3  },
+        { src: charC,        x: 0.84, y: 0.47, r: 0   },
+        { src: da,           x: 0.95, y: 0.53, r: 0   },
+        { src: camera,       x: 0.08, y: 0.72, r: -5  },
+        { src: cat,          x: 0.37, y: 0.62, r: 3   },
+        { src: love,         x: 0.61, y: 0.72, r: 8   },
+        { src: blueflower,   x: 0.70, y: 0.78, r: 5   },
+        { src: ca,           x: 0.75, y: 0.68, r: 0   },
+        { src: book,         x: 0.87, y: 0.62, r: -3  },
+        { src: ka,           x: 0.21, y: 0.85, r: 0   },
+        { src: naJav,        x: 0.48, y: 0.85, r: 0   },
+      ]
+
       setItems((prev) =>
-        prev.map((item) => ({
-          ...item,
-          x: randomBetween(40, Math.max(40, Math.floor(rect.width - item.width - 40))),
-          y: randomBetween(40, Math.max(40, Math.floor(rect.height - item.width - 40))),
-        }))
+        prev.map((item) => {
+          const match = positions.find((p) => p.src === item.src)
+          if (!match) return item
+          return {
+            ...item,
+            x: match.x * w,
+            y: match.y * h,
+            rotation: match.r,
+          }
+        })
       )
     }
 
