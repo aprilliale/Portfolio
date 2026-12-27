@@ -10,3 +10,17 @@ document.addEventListener('keydown', (event) => {
     }
   });
 });
+
+// Copy email
+const copyButton = document.querySelector('#copy-email');
+if (copyButton) {
+  copyButton.addEventListener('click', async () => {
+    const status = document.querySelector('#copy-status');
+    try {
+      await navigator.clipboard.writeText('erronlolha@gmail.com');
+      status.textContent = 'Email copied';
+    } catch {
+      status.textContent = 'Could not copy. Please select the address.';
+    }
+  });
+}

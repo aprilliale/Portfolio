@@ -7,6 +7,10 @@
     <title>Erron Lolha - Designer</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script src="projects.js" defer></script>
+    <script src="render.js" defer></script>
+    <script src="scroll.js" defer></script>
     <script src="script.js"></script>
 </head>
 <body>
@@ -61,52 +65,82 @@
         <div class="tile"><img src="images/work-9.png" alt="Design token spec diagram for a &quot;Top Up&quot; screen highlighting warning, container, and surface color tokens alongside body typography styles." loading="lazy"></div>
     </div>
     
-    <section id="work" aria-labelledby="work-heading">
-        <article class="project">
-        <div>
-            <h2>Project One</h2>
-            <p class="subtitle">One-line summary of the outcome</p>
-            <p>What the problem was, what you did, and what changed.</p>
-            <dl>
-                <dt>Year</dt><dd>2026</dd>
-                <dt>Role</dt><dd>Your role</dd>
-                <dt>Scope</dt><dd>Research, UI/UX Design</dd>
-            </dl>
-            <a class="button" href="project-one.html">View case study<span class="sr-only">: Project One</span></a>
-        </div>
-        <div class="shots">
-            <img src="" alt="Describe the main screen">
-            <img src="" alt="Describe this detail">
-            <img src="" alt="Describe this detail">
-        </div>
-    </article>
-    </section>
-
-
+    <section id="work" aria-label="projects"></section>
 
     <section id="exploration" aria-labelledby="exploration-heading">
-        <div class="container">
-            <div class="content">
-                <h2 id="exploration-heading">Exploration</h2>
-                <p>
-                    This section showcases my exploration and experimentation with design and technology.
-                </p>
-                <!-- Add your exploration content here -->
-            </div>
+        <div class="explore-head">
+        <div>
+            <h2 id="exploration-heading">Exploration</h2>
+            <p>Side projects and experiments with design and technology.</p>
         </div>
+        <div class="arrows">
+            <button type="button" data-dir="-1" aria-label="Previous experiments"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+            <button type="button" data-dir="1" aria-label="Next experiments"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+    </div>
+    <ul class="track" tabindex="0" aria-label="Experiments"></ul>
     </section>
 
     <section id="about" aria-labelledby="about-heading">
-        <div class="container">
-            <div class="content">
-                <h2 id="about-heading">About</h2>
+        <section id="about" aria-labelledby="about-heading">
+            <h2 id="about-heading" class="sr-only">About</h2>
+
+            <div class="about-row">
+                <h3>Story</h3>
                 <p>
-                    Learn more about my background and experience.
+                    Product designer with 4+ years of experience designing 0-to-1 products across iOS, Android and web. 
+                    I combine mixed-method research, accessible design (WCAG 2.2) and AI-assisted design to turn complex, 
+                    multi-step journeys into simple, inclusive experiences. 
+                    <br>
+                    <br>
+                    At Yourpay, I lead design in overseas squad, research projects and design systems.
+                    On the side, I build and ship my own products, contribute to society through community work, and learning
+                    languages and cultures.
                 </p>
-                <!-- Add your about content here -->
             </div>
-        </div>
+
+            <div class="about-row">
+                <h3>Experience</h3>
+                <ul class="about-list">
+                    <li><strong>Yourpay</strong><span>Senior Product Designer</span><span>2025 - Present</span></li>
+                    <li><strong>Underscore</strong><span>UI/UX Designer</span><span>Feb, 2025 - Jul, 2025</span></li>
+                    <li><strong>SMBC Indonesia</strong><span>UI/UX Designer</span><span>2023 - 2024</span></li>
+                </ul>
+            </div>
+
+            <div class="about-row">
+                <h3>Organization</h3>
+                <ul class="about-list">
+                    <li><strong>A11yID</strong><span>Board Member</span><span>Indonesia's accessibility community</span></li>
+                </ul>
+            </div>
+        </section>
     </section>
+
+    <footer id="contact">
+    <div class="footer-inner">
+        <div>
+            <h2>
+                <span aria-hidden="true">
+                    Let's <span class="word"><span id="changing">enhance</span></span>
+                    <span class="muted">human<br>experiences together.</span>
+                </span>
+            </h2>
+        </div>
+        <div>
+            <p class="email">
+                <a href="mailto:erron.lolha@gmail.com">erron.lolha@gmail.com</a>
+                <button type="button" id="copy-email" aria-label="Copy email address"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+            </p>
+            <p id="copy-status" role="status"></p>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/erronlolha/" target="_blank" rel="noopener noreferrer">LinkedIn </a></li>
+                <li><a href="https://github.com/aprilliale" target="_blank" rel="noopener noreferrer">GitHub </a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+    
     </main>
 
 </body>
