@@ -1,5 +1,0 @@
-# Website Portfolio
-
-As a former developer who switched into design, I found myself thinking, basic code knowledge is something every designer needs now. Especially in this AI era, where we're expected to prototype with code and actually fix things when the AI stops listening. So I challenged myself. I dug up my very old coding skills, built my own portfolio from scratch,and used AI to help me break down the structure because the fact is I had never touched React before.
-
-I know everyone is dreaming about vibe coding right now. But I still believe humans are needed to keep a product running. Developers start thinking AI can already design, so why bother with a designer? Designers start thinking they can build apps on their own with vibe code, so why bother with a developer? But when it comes to scaling a product, you still need humans in the loop. Both of them. So this project is **my way of challenging my own thinking** as a product designer who still believes engineers and designers need each other.

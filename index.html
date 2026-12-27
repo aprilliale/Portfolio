@@ -1,13 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erron Lolha - Designer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!--Navigation bar with links to different sections of the page-->
+    <nav aria-label="Primary navigation">
+        <a href="#home" aria-keyshortcuts="H"><kbd aria-hidden="true">H</kbd> Home</a>
+        <a href="#work" aria-keyshortcuts="W"><kbd aria-hidden="true">W</kbd> Work</a>
+        <a href="#exploration" aria-keyshortcuts="E"><kbd aria-hidden="true">E</kbd> Exploration</a>
+        <a href="#about" aria-keyshortcuts="A"><kbd aria-hidden="true">A</kbd> About</a>
+        
+        <!-- Social media links -->
+         <div class="social right">
+            <a href="https://www.linkedin.com/in/erronlolha/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+            <a href="https://github.com/aprilliale" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <!-- <a href="mailto:erronlolha@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email"><i class="fab fa-envelope" aria-hidden="true"></i></a>-->
+        </div>
+    </nav>
+
+
+    <main id="main-content" tabindex="-1">
+    <!--Section with a greeting and introduction-->
+    <section id="home" class="hero">
+        <h1>
+            Hi! I'm <b>Erron Lolha</b>, a designer <br>
+            who does design with data and code.
+        </h1>
+
+        <div class="intro">
+            <div>
+                <h2> Designing and researching inclusive experience in digital spaces</h2>
+                <h2> @ <span class="chip logo"><img src="images/yourpay.svg" alt="Yourpay" style="width: auto; height: 14px;"></span> 
+                    <span class="chip">A11yID</span></h2>    
+            </div>
+
+            <div class="place">
+                <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Jakarta & Seoul</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="gallery" role="group" aria-label="Selected picture previews">
+        <div class="tile wide"><img src="images/work-1.png" alt="The personal robot Temiground" loading="lazy"></div>
+        <div class="tile"><img src="images/work-2.png" alt="Two smartphone mockups showing an app verification screen (&quot;Your account is verified&quot;) in front of a transfer and bill-payment home screen." loading="lazy"></div>
+        <div class="tile"><img src="images/work-3.png" alt="Two app screenshots showing a Circle K top-up QR code on the left and an &quot;Over your monthly limit&quot; error popup on the right." loading="lazy"></div>
+        <div class="tile wide"><img src="images/work-4.png" alt="Video call screenshot showing sign-language communication across a four-tile grid with a headline asking how sign-language detection supports people with disabilities." loading="lazy"></div>
+        <div class="tile"><img src="images/work-5.png" alt="Red tablet holder securing a screen that shows a children's outdoor game scene with kites, a character, and an orange &quot;Finish&quot; button." loading="lazy"></div>
+        <div class="tile"><img src="images/work-6.png" alt="Desktop web portal mockup for Touchbiz by Bank SMBC Indonesia featuring sign-in, password recovery, and account activation options." loading="lazy"></div>
+        <div class="tile wide"><img src="images/work-7.png" alt="Outdoor learning scene showing a child interacting with an educational tablet game alongside adults, overlaid with text about early childhood education." loading="lazy"></div>
+        <div class="tile"><img src="images/work-8.png" alt="Holiday educational app screen featuring a snowy scene, wrapped presents under a tree, and a prompt asking to find one more gift for the children" loading="lazy"></div>
+        <div class="tile"><img src="images/work-9.png" alt="Design token spec diagram for a &quot;Top Up&quot; screen highlighting warning, container, and surface color tokens alongside body typography styles." loading="lazy"></div>
+    </div>
+    
+    <section id="work" aria-labelledby="work-heading">
+        <article class="project">
+        <div>
+            <h2>Project One</h2>
+            <p class="subtitle">One-line summary of the outcome</p>
+            <p>What the problem was, what you did, and what changed.</p>
+            <dl>
+                <dt>Year</dt><dd>2026</dd>
+                <dt>Role</dt><dd>Your role</dd>
+                <dt>Scope</dt><dd>Research, UI/UX Design</dd>
+            </dl>
+            <a class="button" href="project-one.html">View case study<span class="sr-only">: Project One</span></a>
+        </div>
+        <div class="shots">
+            <img src="" alt="Describe the main screen">
+            <img src="" alt="Describe this detail">
+            <img src="" alt="Describe this detail">
+        </div>
+    </article>
+    </section>
+
+
+
+    <section id="exploration" aria-labelledby="exploration-heading">
+        <div class="container">
+            <div class="content">
+                <h2 id="exploration-heading">Exploration</h2>
+                <p>
+                    This section showcases my exploration and experimentation with design and technology.
+                </p>
+                <!-- Add your exploration content here -->
+            </div>
+        </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+        <div class="container">
+            <div class="content">
+                <h2 id="about-heading">About</h2>
+                <p>
+                    Learn more about my background and experience.
+                </p>
+                <!-- Add your about content here -->
+            </div>
+        </div>
+    </section>
+    </main>
+
+</body>
 </html>
