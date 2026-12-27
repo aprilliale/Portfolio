@@ -3,8 +3,8 @@ const projects = [
         id: 'project-one',
         title: 'Opening new market in South Korea',
         subtitle: 'A fintech solution for Indonesia migrant workers.',
-        text: 'In March 2026, on Eid al-Fitr, we launched in South Korea with Sentbe, a local partner that handles remittance and KYC for foreign nationals who can\'t open Korean bank accounts.',
-        year: '2025',
+        text: 'In March 2026, on Eid al-Fitr, we launched in South Korea collaboration with Sentbe, a local partner that handles remittance and KYC for foreign nationals who can\'t open Korean bank accounts.',
+        year: '2025 - 2026',
         role: 'Senior Product Designer',
         scope: 'Research, UI/UX Design',
         images: [
@@ -19,16 +19,16 @@ const projects = [
   },
   {
         id: 'project-two',
-        title: 'Project Two',
-        subtitle: 'One-line summary',
-        text: 'The problem, what you did, and what changed.',
-        year: '2026',
-        role: 'Your role',
-        scope: 'Research, UI/UX Design',
+        title: 'Temiground',
+        subtitle: 'A new approach to using robots as entertainment.',
+        text: 'Temiground brings personal robots and games together as real-world entertainment, combine physical and digital experiences.',
+        year: '2022',
+        role: 'UX Engineer',
+        scope: 'UX Design, Game Design',
         images: [
-        { src: 'images/project-one-main.webp', alt: 'Describe the main screen' },
-        { src: 'images/project-one-a.webp', alt: 'Describe this detail' },
-        { src: 'images/project-one-b.webp', alt: 'Describe this detail' }
+        { src: 'images/project-2-hero.png', alt: 'Pixel-art game banner for "THE PERSONAL ROBOT TEMIGROUNDS" showing a headband-wearing robot holding rifles with flying shell casings.' },
+        { src: 'images/project-2-hero-2.png', alt: 'Prototype Temi robot display with an add-on camera mount running the Temigrounds title screen in a lab space.' },
+        { src: 'images/project-2-hero-3.png', alt: 'Autonomous Temi robot equipped with an external camera and chest-mounted red packet in a bright office or lab interior.' }
         ],
         sections: [
         { heading: 'Challenge', body: 'What was wrong.' },
@@ -37,16 +37,16 @@ const projects = [
   },
   {
         id: 'project-three',
-        title: 'Project Three',
-        subtitle: 'One-line summary',
-        text: 'The problem, what you did, and what changed.',
-        year: '2026',
-        role: 'Your role',
+        title: 'FIMO Kids',
+        subtitle: 'A new approach to early childhood education.',
+        text: 'A joyful iPad app that helps children develop fine motor skills by combining the irreplaceable power of real-life drawing activities with digital enhancement.',
+        year: '2024',
+        role: 'Product Designer',
         scope: 'Research, UI/UX Design',
         images: [
-        { src: 'images/project-one-main.webp', alt: 'Describe the main screen' },
-        { src: 'images/project-one-a.webp', alt: 'Describe this detail' },
-        { src: 'images/project-one-b.webp', alt: 'Describe this detail' }
+        { src: 'images/project-3-hero.png', alt: 'Describe the main screen' },
+        { src: 'images/project-3-hero-2.png', alt: 'Describe this detail' },
+        { src: 'images/project-3-hero-3.png', alt: 'Describe this detail' }
         ],
         sections: [
         { heading: 'Challenge', body: 'What was wrong.' },
@@ -62,9 +62,9 @@ const projects = [
         role: 'Your role',
         scope: 'Research, UI/UX Design',
         images: [
-        { src: 'images/project-one-main.webp', alt: 'Describe the main screen' },
-        { src: 'images/project-one-a.webp', alt: 'Describe this detail' },
-        { src: 'images/project-one-b.webp', alt: 'Describe this detail' }
+        { src: 'images/project-4-hero.png', alt: 'Describe the main screen' },
+        { src: 'images/project-4-hero-2.png', alt: 'Describe this detail' },
+        { src: 'images/project-4-hero-3.png', alt: 'Describe this detail' }
         ],
         sections: [
         { heading: 'Challenge', body: 'What was wrong.' },
