@@ -225,8 +225,8 @@ nav:not(.dots) > a:active { transform: scale(0.95); }
 
 /* Project section */
 .project { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; padding: 48px 0; }
-.project h2 { margin: 0; }
-.subtitle { margin: 4px 0 20px; color: #6b6b70; }
+.project h2 { margin: 0; font-weight: 500; font-size: 24px; line-height: 1.2; }
+.subtitle { margin: 4px 0 20px; color: #6b6b70; font-size: 16px; font-weight: 400; }
 .project p { line-height: 1.6; }
 .project dl { display: grid; grid-template-columns: 90px 1fr; gap: 10px; margin: 28px 0; }
 .project dt { color: #6b6b70; }
@@ -234,7 +234,7 @@ nav:not(.dots) > a:active { transform: scale(0.95); }
 .button { display: inline-block; padding: 10px 22px; border: 1.5px solid #111; border-radius: 99px; font-weight: 600; text-decoration: none; color: #111; transition: all 0.2s ease; }
 
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; }
-.shots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #e8e8ea; }
+.shots img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-position: center; object-fit: contain;  border-radius: 8px; background: #e8e8ea; }
 .shots img:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
 
 /* Text for screen readers only */
@@ -352,4 +352,25 @@ nav.dots a[aria-current]::before { height: 28px; background: #55555a; }
         scroll-snap-align: start;
         scroll-margin-top: 0;
     }
+}
+
+#detail { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 56px; align-items: start; }
+#detail > h1, #detail > p { grid-column: 1 / -1; }
+.toc { position: sticky; top: 100px; font-size: 14px; }
+.toc ul { margin: 20px 0 0; padding: 0; list-style: none; }
+.toc a { display: block; padding: 6px 12px; text-decoration: none; color: #6b6b70; }
+.toc li a { border-left: 2px solid transparent; }
+.toc li a[aria-current] { color: #111; border-color: #111; font-weight: 700; }
+.case section { min-height: 0; margin: 0; padding: 0 0 64px; scroll-margin-top: 100px; }
+.case h1 { margin: 0; font-size: 36px; }
+.case h2 { margin: 0 0 12px; }
+.case p { line-height: 1.7; }
+.case dl { display: flex; flex-wrap: wrap; gap: 48px; margin: 32px 0; }
+.case dt { color: #6b6b70; font-size: 14px; }
+.case dd { margin: 4px 0 0; }
+.case img { width: 100%; margin-top: 16px; border-radius: 12px; }
+
+@media (max-width: 760px) {
+    #detail { grid-template-columns: 1fr; gap: 24px; }
+    .toc { position: static; }
 }

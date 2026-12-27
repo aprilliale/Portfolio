@@ -20,23 +20,7 @@ if (list) {
     </article>`).join('');
 }
 
-// Halaman detail: tampilkan project sesuai id di alamat
-const detail = document.querySelector('#detail');
-if (detail) {
-  const id = new URLSearchParams(location.search).get('id');
-  const p = projects.find((item) => item.id === id);
 
-  if (p) {
-    document.title = `${p.title} - Erron Lolha`;
-    detail.innerHTML = `
-      <h1>${p.title}</h1>
-      <p class="subtitle">${p.subtitle}</p>
-      ${image(p.images[0])}
-      ${p.sections.map((s) => `<h2>${s.heading}</h2><p>${s.body}</p>`).join('')}`;
-  } else {
-    detail.innerHTML = '<h1>Project not found</h1>';
-  }
-}
 
 // Exploration carousel
 const track = document.querySelector('.track');
