@@ -55,11 +55,11 @@ const projects = [
   },
   {
         id: 'project-four',
-        title: 'Project Four',
-        subtitle: 'One-line summary',
-        text: 'The problem, what you did, and what changed.',
+        title: 'Cancellation feature in Yourpay',
+        subtitle: 'A self-service feature for users with low digital literacy.',
+        text: 'Users were blocked by a monthly limit they could not see, and about 80 users contacted support within 13 days. I led a redesign that explains the problem in plain language, shows the pending transaction, and lets users finish or cancel it, so they can resolve it without any help.',
         year: '2026',
-        role: 'Your role',
+        role: 'Senior Product Designer',
         scope: 'Research, UI/UX Design',
         images: [
         { src: 'images/project-4-hero.png', alt: 'Describe the main screen' },
